@@ -1,0 +1,12 @@
+[package]
+name = "hook-receiver"
+version = "0.1.0"
+description = "Stub for a future explicit-authorization Antigravity statusLine receiver"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "agent-ledger-hook"
+path = "src/main.rs"

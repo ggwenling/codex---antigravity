@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+.DS_Store

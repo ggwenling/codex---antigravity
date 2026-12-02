@@ -1,0 +1,20 @@
+[package]
+name = "ledger-inspect"
+version = "0.1.0"
+description = "Tiny CLI that ingests fixture logs and prints ledger queries as JSON"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "ledger-inspect"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { workspace = true, features = ["clock", "std"] }
+collector-antigravity = { path = "../../crates/collector-antigravity" }
+collector-codex = { path = "../../crates/collector-codex" }
+ledger-core = { path = "../../crates/ledger-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
