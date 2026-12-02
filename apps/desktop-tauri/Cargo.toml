@@ -1,0 +1,38 @@
+[package]
+name = "agent-ledger"
+version = "0.1.0"
+description = "Agent Ledger desktop shell. The UI renders Rust view models."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "agent_ledger_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "agent-ledger"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { workspace = true }
+chrono-tz = { workspace = true }
+collector-antigravity = { path = "../../crates/collector-antigravity" }
+collector-codex = { path = "../../crates/collector-codex" }
+ledger-core = { path = "../../crates/ledger-core" }
+rusqlite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = "=2.1.1"
+url = { workspace = true }
+
+[build-dependencies]
+tauri-build = { version = "=2.0.3", features = [] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,10 @@
+[package]
+name = "quota-probes"
+version = "0.1.0"
+description = "Interfaces for future live quota probes. This crate does not spawn processes."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
