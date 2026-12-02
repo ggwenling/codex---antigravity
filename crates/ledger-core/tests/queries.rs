@@ -192,6 +192,8 @@ fn unpriced_and_activity_are_not_zero_dollars_and_pages_stay_stable() {
             models: vec![],
             statuses: vec![],
             local_day: Some("2026-12-02".into()),
+            from_day: None,
+            to_day: None,
             keyword: None,
         })
         .unwrap();
@@ -210,6 +212,8 @@ fn unpriced_and_activity_are_not_zero_dollars_and_pages_stay_stable() {
             models: vec![],
             statuses: vec![],
             local_day: Some("2026-12-02".into()),
+            from_day: None,
+            to_day: None,
             keyword: None,
         })
         .unwrap();

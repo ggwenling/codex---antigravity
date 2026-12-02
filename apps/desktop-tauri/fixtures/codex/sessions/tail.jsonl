@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-01T03:00:00Z","type":"turn_context","payload":{"turn_id":"tail","model":"gpt-6.2-sol"}}
+{"timestamp":"2026-12-01T03:00:01Z","type":"token_usage_record","payload":

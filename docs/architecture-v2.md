@@ -348,4 +348,4 @@ CREATE TABLE quota_snapshots (
 
 ### 10.3 本 PR 不做的事
 
-没有桌面 UI，没有 `apps/desktop-tauri`，没有 `codex app-server` 子进程，也没有 Antigravity `statusLine` 配置写入。`quota-probes` 与 `apps/hook-receiver` 只保留接口和拒绝执行的存根。Codex 的 P0 额度来自会话日志 `rate_limits`，`source_kind = log_snapshot`，展示为日志快照加采样时间。第 9 节里指向 `file:///d:/Person/...` 的链接已改成 GitHub 上的 `person` 仓库；那个树里没有 `analytics.rs`。
+桌面壳在 `apps/desktop-tauri`：Tauri 2 只转发 ViewModel，不在前端重算时区、价格或分页。仍然没有 `codex app-server` 子进程，也没有 Antigravity `statusLine` 配置写入。`quota-probes` 与 `apps/hook-receiver` 只保留接口和拒绝执行的存根。Codex 的 P0 额度来自会话日志 `rate_limits`，`source_kind = log_snapshot`，展示为日志快照加采样时间。第 9 节里指向 `file:///d:/Person/...` 的链接已改成 GitHub 上的 `person` 仓库；那个树里没有 `analytics.rs`。

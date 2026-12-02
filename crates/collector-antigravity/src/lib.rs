@@ -391,6 +391,8 @@ mod tests {
                 models: vec![],
                 statuses: vec![],
                 local_day: None,
+                from_day: None,
+                to_day: None,
                 keyword: None,
             })
             .unwrap();
@@ -427,6 +429,8 @@ mod tests {
                 models: vec![],
                 statuses: vec!["error".into()],
                 local_day: None,
+                from_day: None,
+                to_day: None,
                 keyword: None,
             })
             .unwrap();

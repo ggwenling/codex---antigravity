@@ -138,6 +138,8 @@ pub struct RequestListQuery {
     pub models: Vec<String>,
     pub statuses: Vec<String>,
     pub local_day: Option<String>,
+    pub from_day: Option<String>,
+    pub to_day: Option<String>,
     pub keyword: Option<String>,
 }
 
@@ -389,21 +391,28 @@ impl Store {
     }
 
     pub fn heatmap(&self, as_of_utc_ms: i64) -> Result<Heatmap> {
+        self.heatmap_for(as_of_utc_ms, &[])
+    }
+
+    pub fn heatmap_for(&self, as_of_utc_ms: i64, tools: &[String]) -> Result<Heatmap> {
         let (end_text, _) = local_parts(self.tz, as_of_utc_ms);
         let end = parse_day(&end_text);
         let end_monday = end - Duration::days(i64::from(end.weekday().num_days_from_monday()));
         let start = end_monday - Duration::days(52 * 7);
         let end_sunday = end_monday + Duration::days(6);
         let mut totals = std::collections::BTreeMap::<String, (u64, u64)>::new();
-        let mut stmt = self.conn.prepare(
+        let mut sql = String::from(
             "SELECT local_day,
                     COALESCE(SUM(CASE WHEN token_completeness = 'activity_only' THEN 0 ELSE total_tokens END), 0),
                     COUNT(*)
              FROM requests
-             WHERE dedup_shadow_of IS NULL AND ts_utc_ms <= ?1
-             GROUP BY local_day",
-        )?;
-        let mut rows = stmt.query([as_of_utc_ms])?;
+             WHERE dedup_shadow_of IS NULL AND ts_utc_ms <= ?1",
+        );
+        let mut args = vec![Arg::I(as_of_utc_ms)];
+        push_in(&mut sql, &mut args, "tool", tools);
+        sql.push_str(" GROUP BY local_day");
+        let mut stmt = self.conn.prepare(&sql)?;
+        let mut rows = stmt.query(params_from_iter(args.iter()))?;
         while let Some(row) = rows.next()? {
             totals.insert(row.get(0)?, (u64_from(row.get(1)?), u64_from(row.get(2)?)));
         }
@@ -455,6 +464,15 @@ impl Store {
         if let Some(day) = &query.local_day {
             sql.push_str(" AND local_day = ?");
             args.push(Arg::T(day.clone()));
+        } else {
+            if let Some(day) = &query.from_day {
+                sql.push_str(" AND local_day >= ?");
+                args.push(Arg::T(day.clone()));
+            }
+            if let Some(day) = &query.to_day {
+                sql.push_str(" AND local_day <= ?");
+                args.push(Arg::T(day.clone()));
+            }
         }
         if let Some(keyword) = query
             .keyword

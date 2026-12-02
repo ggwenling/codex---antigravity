@@ -1,6 +1,6 @@
 # Agent 用量台（Agent Ledger）
 
-本机离线的 Agent Token 账本后端。不代理模型、不转发请求、不上云，也不保存 Prompt / Response。桌面壳还没做；将来的界面只消费这里的 Rust 查询结果。
+本机离线的 Agent Token 账本。不代理模型、不转发请求、不上云，也不保存 Prompt / Response。桌面窗口只显示 Rust 算好的结果。
 
 默认日界是 **Asia/Hong_Kong（UTC+8）**。时区可以改，改完会重算 `local_day` / `local_hour`。
 
@@ -16,6 +16,7 @@
 | `crates/quota-probes` | 探针 trait 和存根。不启动 `codex app-server`，不改第三方配置 |
 | `apps/hook-receiver` | `agent-ledger-hook` 直接退出，不写 `settings.json` |
 | `apps/ledger-inspect` | 无 UI 的小命令，用来灌夹具并打印 JSON |
+| `apps/desktop-tauri` | Tauri 2 工作台。前端只渲染 ViewModel，不重算时区、价格或分页 |
 
 ## 界面以后会调用的查询
 
@@ -31,9 +32,29 @@
 
 未定价模型的费用是「未定价」，不是 `$0.00`。只有活动、没有 Token 的记录费用是「—」。有定价时标注 `api_list_equivalent`（API 清单等价），不是订阅账单。
 
+## 打开桌面工作台
+
+需要 Rust 1.83、Node 22，以及系统的 WebKitGTK 4.1（Linux 上是 `libwebkit2gtk-4.1-dev`）。窗口默认 1180×780，最小 900×640。界面文案是中文，浅色 / 深色默认跟随系统，也可以在设置里改。
+
 ```text
-cargo test --workspace
+cd apps/desktop-tauri
+npm ci
+npm run build
+cd ../..
+cargo run -p agent-ledger
+```
+
+账本文件默认在 `$XDG_DATA_HOME/agent-ledger/ledger.sqlite3`（否则 `~/.local/share/agent-ledger/ledger.sqlite3`）。Windows 用 `%APPDATA%\agent-ledger\ledger.sqlite3`。`AGENT_LEDGER_DB` 可以改这个路径。
+
+空账本里可以「载入随附示例日志」。那是仓库里的样例会话，走真实扫描，不是界面上写死的数字。这一版不探测实时额度：Codex 配额只来自日志里的 `rate_limits` 快照，没有快照就显示离线。Antigravity 只记会话活动。
+
+快捷键：`/` 搜索，`1–4` 切换 Today / 7D / 30D / All，`R` 刷新，`↑↓` 移动请求行，`Esc` 关闭检视或设置。
+
+```text
+cargo test --workspace --all-targets
 cargo clippy --workspace --all-targets -- -D warnings
 ledger-inspect ingest --db ledger.sqlite3 --codex /path/to/.codex
 ledger-inspect summary --db ledger.sqlite3 --period today
 ```
+
+这台 Linux 环境没有用户的 Windows 机器，也没有真实的 WSL 日志，所以没有测量 Windows 内存占用（工作台 < 180 MB、托盘 < 30 MB 仍是目标，不是这里的实测）。

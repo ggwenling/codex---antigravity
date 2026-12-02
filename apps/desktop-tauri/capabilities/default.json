@@ -1,0 +1,17 @@
+{
+  "identifier": "default",
+  "description": "Main window. No filesystem or shell capability is granted to the webview.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "allow-workbench",
+    "allow-request-page",
+    "allow-inspect-request",
+    "allow-refresh-sources",
+    "allow-save-settings",
+    "allow-discover-sources",
+    "allow-load-fixtures",
+    "allow-locate-source"
+  ]
+}

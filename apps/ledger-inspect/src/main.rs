@@ -94,6 +94,8 @@ fn list(args: &[String]) -> Result<(), String> {
             models: vec![],
             statuses: vec![],
             local_day: optional(args, "--day").map(str::to_owned),
+            from_day: None,
+            to_day: None,
             keyword: optional(args, "--keyword").map(str::to_owned),
         })
         .map_err(|error| error.to_string())?;

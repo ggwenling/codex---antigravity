@@ -301,6 +301,8 @@ fn rate_limit_snapshot_is_labeled_and_total_only_is_not_priced() {
             models: vec![],
             statuses: vec![],
             local_day: None,
+            from_day: None,
+            to_day: None,
             keyword: None,
         })
         .unwrap();

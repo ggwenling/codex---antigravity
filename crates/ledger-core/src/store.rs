@@ -61,7 +61,7 @@ pub struct QuotaDraft {
     pub source_kind: String,
 }
 
-type Listener = Box<dyn FnMut(&LedgerUpdated)>;
+type Listener = Box<dyn FnMut(&LedgerUpdated) + Send>;
 
 pub struct Store {
     pub(crate) conn: Connection,
@@ -125,7 +125,7 @@ impl Store {
         self.catalog.merge_override(&text)
     }
 
-    pub fn set_listener(&mut self, listener: Box<dyn FnMut(&LedgerUpdated)>) {
+    pub fn set_listener(&mut self, listener: Box<dyn FnMut(&LedgerUpdated) + Send>) {
         self.listener = Some(listener);
     }
 
